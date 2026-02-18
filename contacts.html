@@ -33,46 +33,73 @@
   <div class="container">
     <h2 class="title is-2">Оставьте отзыв</h2>
 
-    <form>
-      <div class="field">
-        <label class="label">Имя</label>
-        <input class="input" type="text" required>
+    <form id="feedbackForm" novalidate>
+      <div class="field" id="field-fullname">
+        <label class="label">Имя <span class="has-text-danger">*</span></label>
+        <div class="control">
+          <input id="fullname" class="input" type="text" placeholder="Иван Иванов" required>
+        </div>
+        <p class="help" id="fullnameHelp">Введите фамилию и имя (минимум 2 слова)</p>
       </div>
 
-      <div class="field">
-        <label class="label">Email</label>
-        <input class="input" type="email" required>
+      <div class="field" id="field-email">
+        <label class="label">Email <span class="has-text-danger">*</span></label>
+        <div class="control">
+          <input id="email" class="input" type="email" placeholder="example@mail.ru" required>
+        </div>
+        <p class="help" id="emailHelp">Введите корректный email</p>
       </div>
 
-      <div class="field">
-        <label class="label">Тема</label>
-        <div class="select is-fullwidth">
-          <select required>
-            <option disabled selected>Выберите тему</option>
-            <option>Вопрос</option>
-            <option>Предложение</option>
-            <option>Жалоба</option>
-          </select>
+      <div class="field" id="field-subject">
+        <label class="label">Тема <span class="has-text-danger">*</span></label>
+        <div class="control">
+          <div class="select is-fullwidth">
+            <select id="subject" required>
+              <option value="" disabled selected>Выберите тему</option>
+              <option value="question">Вопрос</option>
+              <option value="suggestion">Предложение</option>
+              <option value="complaint">Жалоба</option>
+            </select>
+          </div>
+        </div>
+        <p class="help" id="subjectHelp">Выберите тему обращения</p>
+      </div>
+
+      <div class="field" id="field-message">
+        <label class="label">Сообщение <span class="has-text-danger">*</span></label>
+        <div class="control">
+          <textarea id="message" class="textarea" required maxlength="500" placeholder="Ваше сообщение..."></textarea>
+        </div>
+        <p class="help" id="messageHelp">До 500 символов</p>
+      </div>
+
+      <div class="field" id="field-agreement">
+        <div class="control">
+          <label class="checkbox">
+            <input type="checkbox" id="agreement" required>
+            Согласие на обработку данных <span class="has-text-danger">*</span>
+          </label>
+        </div>
+        <p class="help" id="agreementHelp">Необходимо согласие для отправки</p>
+      </div>
+
+      <div class="field is-grouped is-grouped-centered">
+        <div class="control">
+          <button type="submit" class="button is-primary">
+            <span class="icon"><i class="fas fa-paper-plane"></i></span>
+            <span>Отправить</span>
+          </button>
+        </div>
+        <div class="control">
+          <button type="reset" class="button is-light">Очистить</button>
         </div>
       </div>
-
-      <div class="field">
-        <label class="label">Сообщение</label>
-        <textarea class="textarea" required></textarea>
-      </div>
-
-      <div class="field">
-        <label class="checkbox">
-          <input type="checkbox" required>
-          Согласие на обработку данных
-        </label>
-      </div>
-
-      <button class="button is-primary">Отправить</button>
     </form>
   </div>
 </section>
 
-<script src="scripts/main.js"></script>
+<script src="scripts/main.js"></script> <!-- для бургер-меню -->
+<script src="scripts/validation.js"></script>
+<script src="scripts/consoleLogger.js"></script>
 </body>
 </html>
